@@ -3,7 +3,9 @@
 Usage:
     export TD_USERNAME="you@example.com"
     export TD_PASSWORD="your-password"
-    python python_example.py ticketmaster "https://www.ticketmaster.com/event/160062583FD9756B"
+    python python_example.py <platform> <event_url> [mode]
+
+Get the platform codes from your dashboard or the free list_marketplaces tool.
 """
 import os
 import sys
