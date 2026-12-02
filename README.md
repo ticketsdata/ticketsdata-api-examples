@@ -1,17 +1,17 @@
-# TicketsData API: Unofficial Ticketmaster API Alternative
+# TicketsData API: Real-Time Ticket Marketplace Data
 
 Real-time event and ticket data through one REST API. Fetch live listings, prices, fees and seat-level inventory for any public event on ten primary and secondary marketplaces, and get clean JSON back in seconds.
 
 [Website](https://ticketsdata.com) · [Docs](https://ticketsdata.com/docs) · [Postman Docs](https://documenter.getpostman.com/view/60126198/2sBYHaNGXz) · [Pricing](https://ticketsdata.com/pricing) · [Supported marketplaces](https://ticketsdata.com/marketplaces) · [MCP server](https://github.com/ticketsdata/ticketsdata-mcp)
 
-> **Unofficial.** TicketsData is an independent data service. It is not affiliated with, endorsed by or sponsored by Ticketmaster or any other marketplace listed here. All marketplace names are trademarks of their respective owners and are used only to identify the data sources the API supports.
+> **Independent service.** TicketsData is an independent data service. It is not affiliated with, endorsed by or sponsored by any ticket marketplace. All marketplace names are trademarks of their respective owners.
 
 ---
 
 ## Why TicketsData
 
 - **Live data, no cache.** Every request goes to the marketplace in real time. Typical responses take 1 to 2 seconds, and some marketplaces respond in under a second.
-- **One API, many sources.** The same request format works across Ticketmaster, StubHub, SeatGeek, Vivid Seats, Gametime, TickPick, viagogo, DICE, Eventbrite and AXS.
+- **One API, many sources.** The same request format works across ten primary and resale marketplaces. The current list of supported platform codes is in your dashboard and from the free `list_marketplaces` tool.
 - **Full listings, no pagination.** All pages of an event are merged into one response.
 - **Seat-level detail.** Section, row, quantity, splits, list price, fees and all-in price, plus primary or resale inventory type.
 - **Cross-market reports.** Match one event across marketplaces and compare prices, inventory and section-level spreads in a single call.
@@ -27,8 +27,8 @@ Real-time event and ticket data through one REST API. Fetch live listings, price
 curl -G "https://ticketsdata.com/fetch" \
   --data-urlencode "username=$TD_USERNAME" \
   --data-urlencode "password=$TD_PASSWORD" \
-  --data-urlencode "platform=ticketmaster" \
-  --data-urlencode "event_url=https://www.ticketmaster.com/event/160062583FD9756B"
+  --data-urlencode "platform=PLATFORM" \
+  --data-urlencode "event_url=EVENT_URL"
 ```
 
 Keep your credentials in environment variables and always use HTTPS.
@@ -52,9 +52,9 @@ Base URL: `https://ticketsdata.com`
 
 | Parameter | Required | Description |
 |---|---|---|
-| `platform` | yes | `ticketmaster`, `stubhub`, `seatgeek`, `vividseats`, `gametime`, `tickpick`, `viagogo`, `dice`, `eventbrite`, `axs` |
-| `event_url` | yes | Full event URL (event ID for Gametime and DICE) |
-| `mode` | no | Ticketmaster: `availability`, `pricing`, `quickpicks`. Gametime: `all`, `qty=N` |
+| `platform` | yes | The platform code for the marketplace. Get the full list from your dashboard or the free `list_marketplaces` tool |
+| `event_url` | yes | Full event URL (an event ID on the marketplaces that accept one) |
+| `mode` | no | Per-marketplace view filters, for example `availability`, `pricing`, `quickpicks` on a primary marketplace, or `all` / `qty=N` on some resale marketplaces. See `list_marketplaces` |
 
 Cost: 1 API credit.
 
@@ -64,7 +64,7 @@ Cost: 1 API credit.
 |---|---|---|
 | `platform` | yes | Marketplace name |
 | `performer_url` | yes* | Performer, artist or organizer page URL |
-| `venue_url` | DICE only | `dice.fm/venue/...` or `dice.fm/promoters/...` URL |
+| `venue_url` | where supported | A venue or promoter page URL, on the marketplaces that accept one |
 
 Cost: 1 API credit.
 
@@ -91,8 +91,8 @@ import requests
 params = {
     "username": os.environ["TD_USERNAME"],
     "password": os.environ["TD_PASSWORD"],
-    "platform": "ticketmaster",
-    "event_url": "https://www.ticketmaster.com/event/160062583FD9756B",
+    "platform": "PLATFORM",
+    "event_url": "EVENT_URL",
 }
 
 r = requests.get("https://ticketsdata.com/fetch", params=params, timeout=60)
@@ -109,8 +109,8 @@ print("Credits left:", data["quota_remaining"])
 const params = new URLSearchParams({
   username: process.env.TD_USERNAME,
   password: process.env.TD_PASSWORD,
-  platform: "ticketmaster",
-  event_url: "https://www.ticketmaster.com/event/160062583FD9756B",
+  platform: "PLATFORM",
+  event_url: "EVENT_URL",
 });
 
 const res = await fetch(`https://ticketsdata.com/fetch?${params}`);
@@ -130,7 +130,7 @@ Every `/fetch` response uses the same envelope. The `body` contains the marketpl
 ```json
 {
   "status": 200,
-  "platform": "ticketmaster",
+  "platform": "PLATFORM",
   "body": {
     "_embedded": {
       "offer": [
