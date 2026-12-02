@@ -3,12 +3,13 @@
 # Usage:
 #   export TD_USERNAME="you@example.com"
 #   export TD_PASSWORD="your-password"
-#   ./curl_example.sh ticketmaster "https://www.ticketmaster.com/event/160062583FD9756B"
+#   ./curl_example.sh <platform> <event_url>
+# Get the platform codes from your dashboard or the free list_marketplaces tool.
 
 set -euo pipefail
 
-PLATFORM="${1:-ticketmaster}"
-EVENT_URL="${2:-https://www.ticketmaster.com/event/160062583FD9756B}"
+PLATFORM="${1:?Usage: ./curl_example.sh <platform> <event_url>}"
+EVENT_URL="${2:?Usage: ./curl_example.sh <platform> <event_url>}"
 
 curl -sS -G "https://ticketsdata.com/fetch" \
   --data-urlencode "username=${TD_USERNAME}" \
