@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Fetch live listings for one event with the TicketsData API.
+# Look up live listings for one event with the TicketsData API.
 # Usage:
 #   export TD_USERNAME="you@example.com"
 #   export TD_PASSWORD="your-password"
 #   ./curl_example.sh <platform> <event_url>
-# Get the platform codes from your dashboard or the free list_marketplaces tool.
+# Get the platform codes from your dashboard or the list_marketplaces tool, which uses no credits.
 
 set -euo pipefail
 
