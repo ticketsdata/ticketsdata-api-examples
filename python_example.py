@@ -1,11 +1,11 @@
-"""Fetch live listings for one event with the TicketsData API.
+"""Look up live listings for one event with the TicketsData API.
 
 Usage:
     export TD_USERNAME="you@example.com"
     export TD_PASSWORD="your-password"
     python python_example.py <platform> <event_url> [mode]
 
-Get the platform codes from your dashboard or the free list_marketplaces tool.
+Get the platform codes from your dashboard or the list_marketplaces tool, which uses no credits.
 """
 import os
 import sys
