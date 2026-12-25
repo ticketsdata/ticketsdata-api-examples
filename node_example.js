@@ -1,9 +1,9 @@
-// Fetch live listings for one event with the TicketsData API (Node.js 18+).
+// Look up live listings for one event with the TicketsData API (Node.js 18+).
 // Usage:
 //   export TD_USERNAME="you@example.com"
 //   export TD_PASSWORD="your-password"
 //   node node_example.js <platform> <event_url> [mode]
-// Get the platform codes from your dashboard or the free list_marketplaces tool.
+// Get the platform codes from your dashboard or the list_marketplaces tool, which uses no credits.
 
 async function main() {
   const [platform, eventUrl, mode] = process.argv.slice(2);
