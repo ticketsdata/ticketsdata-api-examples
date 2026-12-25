@@ -1,25 +1,25 @@
-# TicketsData API: Real-Time Ticket Marketplace Data
+# TicketsData API: On-Demand Event and Ticket Lookups
 
-Real-time event and ticket data through one REST API. Fetch live listings, prices, fees and seat-level inventory for any public event on ten primary and secondary marketplaces, and get clean JSON back in seconds.
+On-demand event and ticket lookups through one REST API. You pass a public event, and TicketsData looks up its live listings, prices, fees and seat details across ten primary and secondary marketplaces, then returns clean JSON in seconds.
 
 [Website](https://ticketsdata.com) · [Docs](https://ticketsdata.com/docs) · [Postman Docs](https://documenter.getpostman.com/view/60126198/2sBYHaNGXz) · [Pricing](https://ticketsdata.com/pricing) · [Supported marketplaces](https://ticketsdata.com/marketplaces) · [MCP server](https://github.com/ticketsdata/ticketsdata-mcp)
 
-> **Independent service.** TicketsData is an independent data service. It is not affiliated with, endorsed by or sponsored by any ticket marketplace. All marketplace names are trademarks of their respective owners.
+> **Independent service.** TicketsData is an independent on-demand tool. It is not affiliated with, endorsed by or sponsored by any ticket marketplace. All marketplace names are trademarks of their respective owners.
 
 ---
 
 ## Why TicketsData
 
-- **Live data, no cache.** Every request goes to the marketplace in real time. Typical responses take 1 to 2 seconds, and some marketplaces respond in under a second.
-- **One API, many sources.** The same request format works across ten primary and resale marketplaces. The current list of supported platform codes is in your dashboard and from the free `list_marketplaces` tool.
+- **Looked up live, no cache.** Every request is a fresh lookup of publicly available information at the moment you ask. Typical responses take 1 to 2 seconds, and some come back in under a second.
+- **One API, one format.** The same request format works across ten primary and resale marketplaces. The current platform codes are in your dashboard and in the `list_marketplaces` tool, which uses no credits.
 - **Full listings, no pagination.** All pages of an event are merged into one response.
 - **Seat-level detail.** Section, row, quantity, splits, list price, fees and all-in price, plus primary or resale inventory type.
-- **Cross-market reports.** Match one event across marketplaces and compare prices, inventory and section-level spreads in a single call.
-- **AI ready.** An official MCP server connects Claude, Cursor and other AI assistants to live ticket data.
+- **Cross-market reports.** Match one event across marketplaces and compare all-in prices, availability and section-level price spreads in a single call.
+- **AI ready.** An official MCP server brings ticket price lookups into Claude, Cursor and other AI assistants.
 
 ## Quick start
 
-1. Create an account at [ticketsdata.com](https://ticketsdata.com). The free trial needs no credit card and includes 25 API credits and 3 match reports.
+1. Create an account at [ticketsdata.com](https://ticketsdata.com) and choose a plan on the [Pricing](https://ticketsdata.com/pricing) page.
 2. Use your account email and password to authenticate.
 3. Make your first request:
 
@@ -52,13 +52,13 @@ Base URL: `https://ticketsdata.com`
 
 | Parameter | Required | Description |
 |---|---|---|
-| `platform` | yes | The platform code for the marketplace. Get the full list from your dashboard or the free `list_marketplaces` tool |
+| `platform` | yes | The platform code for the marketplace. Get the codes from your dashboard or the `list_marketplaces` tool, which uses no credits |
 | `event_url` | yes | Full event URL (an event ID on the marketplaces that accept one) |
 | `mode` | no | Per-marketplace view filters, for example `availability`, `pricing`, `quickpicks` on a primary marketplace, or `all` / `qty=N` on some resale marketplaces. See `list_marketplaces` |
 
 Cost: 1 API credit.
 
-### `GET /events`: all events for a performer, venue or organizer
+### `GET /events`: upcoming events for a performer, venue or organizer
 
 | Parameter | Required | Description |
 |---|---|---|
@@ -70,7 +70,7 @@ Cost: 1 API credit.
 
 ### `GET /events?mode=all`: event catalog snapshots
 
-Full or incremental export of stored events with filters such as `country`, `state`, `city`, `q`, `date_from`, `date_to`, `updated_since` and cursor pagination. Available on Pro and above. Call with `help=1` to list every parameter at no cost. See the [docs](https://ticketsdata.com/docs) for details.
+Full or incremental snapshot of the TicketsData event catalog, with filters such as `country`, `state`, `city`, `q`, `date_from`, `date_to`, `updated_since` and cursor pagination. Available on Pro and above. Call with `help=1` to list every parameter without using a credit. See the [docs](https://ticketsdata.com/docs) for details.
 
 ### `GET /match`: cross-market report
 
@@ -78,7 +78,7 @@ Full or incremental export of stored events with filters such as `country`, `sta
 |---|---|---|
 | `event_url` | yes | Event URL from any supported resale marketplace |
 
-Matches the event on other marketplaces and returns per-market summaries, a cross-market snapshot, section spreads and recommendations. Cost: 1 report plus up to 12 API credits. Available on Pro and above.
+Matches the event on other marketplaces and returns per-market summaries, a cross-market snapshot, section price spreads and recommendations. Cost: 1 report plus up to 12 API credits. Available on Pro and above.
 
 ## Code examples
 
@@ -125,7 +125,7 @@ More examples: [`python_example.py`](python_example.py), [`node_example.js`](nod
 
 ## Response format
 
-Every `/fetch` response uses the same envelope. The `body` contains the marketplace's listing data.
+Every `/fetch` response uses the same envelope. The `body` contains the listing details for the event.
 
 ```json
 {
@@ -171,18 +171,18 @@ Retry `503` and `504` up to two times (wait 1.5 s, then 3 s). Other errors are d
 
 - `/fetch` and `/events` cost 1 API credit each. Credits reset every billing month and don't roll over.
 - Shared plans allow 5 to 15 concurrent requests.
-- Dedicated plans are available for high volumes. [Contact sales](https://ticketsdata.com/contact?topic=dedicated).
+- Custom setups are available for larger workloads. [Contact us](https://ticketsdata.com/contact?topic=dedicated).
 
 ## MCP server
 
-Connect AI assistants to live ticket data with the official [TicketsData MCP server](https://github.com/ticketsdata/ticketsdata-mcp).
+Run ticket price lookups from AI assistants with the official [TicketsData MCP server](https://github.com/ticketsdata/ticketsdata-mcp).
 
 ## Use cases
 
-- Ticket brokers: live pricing and inventory across marketplaces
-- Analytics teams: market and demand research
-- Developers: price comparison, alert and event discovery apps
-- AI agents: real-time ticket data through MCP
+- Ticket brokers: on-demand price and availability lookups across marketplaces
+- Pricing and analytics teams: market and demand research
+- Developers: one API in place of a separate integration per marketplace
+- AI assistants: ticket price lookups through MCP
 
 ## Support
 
